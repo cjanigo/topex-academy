@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topex Academy | Engineering & Surveying Exam Prep and PDH Courses</title>
+  <meta name="description" content="Exam prep and professional development courses for civil engineers and land surveyors — taught by an active licensed PE and PLS." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0f2340;
+      --navy-mid: #1a3556;
+      --gold: #c9a84c;
+      --gold-light: #e0c270;
+      --white: #ffffff;
+      --off-white: #f5f6f8;
+      --text: #1e2d40;
+      --text-muted: #5a6a7e;
+      --border: #dde3eb;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--gold);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo-text {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-logo-text span {
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover { background: var(--gold-light); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: var(--white);
+      padding: 5rem 2rem 4.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201, 168, 76, 0.2);
+      border: 1px solid rgba(201, 168, 76, 0.4);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.15;
+      max-width: 780px;
+      margin: 0 auto 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: rgba(255,255,255,0.78);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      border: 2px solid rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: border-color 0.2s;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.6); }
+
+    /* TRUST BAR */
+    .trust-bar {
+      background: var(--off-white);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .trust-item svg {
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    /* COURSES */
+    .courses { background: var(--white); }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .course-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      background: var(--white);
+      position: relative;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .course-card:hover {
+      box-shadow: 0 8px 32px rgba(15,35,64,0.10);
+      transform: translateY(-2px);
+    }
+
+    .course-card.coming-soon::after {
+      content: 'Coming Soon';
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 100px;
+    }
+
+    .course-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(201, 168, 76, 0.12);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      font-size: 1.5rem;
+    }
+
+    .course-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .course-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ABOUT */
+    .about { background: var(--off-white); }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-credentials {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .credential-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .credential-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      margin-top: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .credential-item p {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .about-card {
+      background: var(--navy);
+      border-radius: 16px;
+      padding: 2.5rem;
+      color: var(--white);
+    }
+
+    .about-card-quote {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.85);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-card-attr {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* NOTIFY */
+    .notify {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .notify .section-title { color: var(--white); }
+
+    .notify-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .notify-form input[type="email"] {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.85rem 1.25rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      background: rgba(255,255,255,0.12);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .notify-form input[type="email"]::placeholder { color: rgba(255,255,255,0.45); }
+
+    .notify-form input[type="email"]:focus {
+      background: rgba(255,255,255,0.18);
+      border-color: rgba(255,255,255,0.4);
+    }
+
+    .notify-form button {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .notify-form button:hover { background: var(--gold-light); }
+
+    .notify-note {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: 0.75rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 2rem;
+      text-align: center;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.825rem;
+    }
+
+    footer a { color: rgba(255,255,255,0.55); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+
+    /* RESPONSIVE */
+    @media (max-width: 720px) {
+      .about-inner { grid-template-columns: 1fr; gap: 2rem; }
+      nav { padding: 0 1rem; }
+      .hero { padding: 3.5rem 1rem 3rem; }
+      section { padding: 3.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-mark">TA</div>
+      <div class="nav-logo-text">Topex <span>Academy</span></div>
+    </a>
+    <a href="#notify" class="nav-cta">Get Notified</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">Engineering &amp; Surveying Education</div>
+    <h1>Pass your exam.<br><em>Learn from someone in the field.</em></h1>
+    <p>PE exam prep, LS exam prep, and PDH courses taught by a licensed civil engineer and professional land surveyor with an active practice.</p>
+    <div class="hero-actions">
+      <a href="#courses" class="btn-primary">View Courses</a>
+      <a href="#about" class="btn-secondary">About the Instructor</a>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Licensed PE &amp; PLS
+    </div>
+    <div class="trust-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Active Engineering Practice
+    </div>
+    <div class="trust-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      NCEES-Aligned Content
+    </div>
+    <div class="trust-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      PDH Credit Available
+    </div>
+  </div>
+
+  <!-- COURSES -->
+  <section class="courses" id="courses">
+    <div class="container">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Courses built for working engineers and surveyors</h2>
+      <p class="section-sub">Whether you're chasing licensure or maintaining it, every course is built around how the work actually gets done.</p>
+
+      <div class="course-grid">
+        <div class="course-card coming-soon">
+          <div class="course-icon">📐</div>
+          <h3>PE Exam Prep</h3>
+          <p>Civil engineering fundamentals and practice exams aligned with the NCEES PE Civil exam. Practical examples drawn from real project work.</p>
+        </div>
+        <div class="course-card coming-soon">
+          <div class="course-icon">🗺️</div>
+          <h3>LS Exam Prep</h3>
+          <p>Land surveying principles, boundary law, and geodesy — the concepts that show up on the NCEES FS and PS exams, explained clearly.</p>
+        </div>
+        <div class="course-card coming-soon">
+          <div class="course-icon">📋</div>
+          <h3>PDH Courses</h3>
+          <p>State-approved professional development hours covering surveying, boundary analysis, and civil engineering topics for license renewal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-inner">
+        <div>
+          <div class="section-label">Your Instructor</div>
+          <h2 class="section-title">Real experience, not just textbook theory</h2>
+          <p style="color: var(--text-muted); margin-bottom: 1rem;">Topex Academy courses are developed and taught by Chris Janigo, a licensed Professional Engineer and Professional Land Surveyor running an active civil engineering and surveying practice in Oregon.</p>
+          <p style="color: var(--text-muted);">When you study here, you're learning from someone who applies this knowledge on real projects — not just someone who passed the exam years ago.</p>
+          <div class="about-credentials">
+            <div class="credential-item">
+              <div class="credential-dot"></div>
+              <p>Licensed Professional Engineer (PE), Civil</p>
+            </div>
+            <div class="credential-item">
+              <div class="credential-dot"></div>
+              <p>Licensed Professional Land Surveyor (PLS), Oregon</p>
+            </div>
+            <div class="credential-item">
+              <div class="credential-dot"></div>
+              <p>Owner, Topex Inc. — active civil engineering and surveying practice</p>
+            </div>
+            <div class="credential-item">
+              <div class="credential-dot"></div>
+              <p>Boundary analysis, ALTA/NSPS surveys, civil site design, and more</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-quote">"I built these courses because I wanted a resource I would have actually wanted when I was preparing. Practical, clear, and grounded in how this work really operates."</div>
+          <div class="about-card-attr">Chris Janigo, PE, PLS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTIFY -->
+  <section class="notify" id="notify">
+    <div class="container">
+      <div class="section-label" style="color: var(--gold-light);">Launch Notification</div>
+      <h2 class="section-title">Courses launching soon</h2>
+      <p style="color: rgba(255,255,255,0.65); margin-bottom: 2rem;">Drop your email and you'll be the first to know when courses go live — no spam, just a heads-up when something's ready.</p>
+      <form class="notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST">
+        <input type="email" name="email" placeholder="your@email.com" required />
+        <button type="submit">Notify Me</button>
+      </form>
+      <p class="notify-note">No spam. Unsubscribe any time.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Topex Academy &nbsp;&middot;&nbsp; <a href="mailto:chris@topexacademy.com">chris@topexacademy.com</a> &nbsp;&middot;&nbsp; <a href="https://topexeng-ls.com" target="_blank" rel="noopener">Engineering Practice &rarr;</a></p>
+  </footer>
+
+</body>
+</html>
